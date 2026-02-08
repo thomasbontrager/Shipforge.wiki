@@ -1,0 +1,237 @@
+🤖 Agent Specification (v1)
+
+This document defines the contract every agent must follow in the Config Generator ecosystem.
+
+If an agent follows this spec:
+
+it can be discovered
+
+it can be composed
+
+it can be reasoned about
+
+it can evolve without breaking others
+
+🎯 What Is an Agent?
+
+An Agent is a self-contained module responsible for:
+
+interpreting a subset of the global config
+
+making decisions within its domain
+
+generating files, config, or metadata
+
+exposing outputs other agents may depend on
+
+Agents do not directly mutate global state or other agents.
+
+🧩 Core Agent Interface
+
+Every agent MUST expose the following structure:
+
+Agent {
+  meta: AgentMeta
+  schema: AgentSchema
+  defaults: AgentDefaults
+  validate(config): ValidationResult
+  plan(context): PlanResult
+  generate(plan): GenerationResult
+}
+
+📌 Agent Metadata
+AgentMeta {
+  name: string
+  version: string
+  description: string
+  domain: string
+  stability: "experimental" | "stable" | "deprecated"
+  requires?: string[]
+  provides?: string[]
+}
+
+Rules
+
+name MUST be globally unique
+
+version MUST follow semver
+
+requires lists dependencies on other agents
+
+provides declares capabilities exposed to others
+
+⚙️ Configuration Schema
+
+Each agent defines its own schema, scoped to its domain.
+
+AgentSchema {
+  type: "object"
+  properties: Record<string, SchemaField>
+  required?: string[]
+}
+
+Rules
+
+Agents MAY NOT read config outside their namespace
+
+Schemas MUST be machine-validated
+
+Breaking schema changes require a major version bump
+
+🧪 Defaults
+AgentDefaults {
+  enabled: boolean
+  options: Record<string, any>
+}
+
+
+Defaults:
+
+must be safe
+
+must be opinionated
+
+must be overridable
+
+✅ Validation Phase
+validate(config): {
+  valid: boolean
+  errors?: ValidationError[]
+}
+
+
+Validation:
+
+runs before any generation
+
+MUST be deterministic
+
+MUST NOT read or write files
+
+Invalid agents halt execution unless explicitly marked optional.
+
+🧠 Planning Phase
+plan(context): {
+  actions: PlannedAction[]
+  outputs: AgentOutputs
+}
+
+
+Planning:
+
+determines what will be generated
+
+does not touch the filesystem
+
+may inspect outputs from required agents
+
+🏗️ Generation Phase
+generate(plan): {
+  files: GeneratedFile[]
+  metadata?: Record<string, any>
+}
+
+
+Generation:
+
+is side-effect free
+
+returns file definitions, not writes
+
+allows the core engine to handle I/O
+
+🔗 Inter-Agent Communication
+
+Agents communicate only via declared outputs.
+
+AgentOutputs {
+  capabilities?: string[]
+  env?: Record<string, string>
+  services?: Record<string, ServiceInfo>
+}
+
+Rules
+
+No direct imports between agents
+
+No hidden dependencies
+
+All coupling must be declared in requires
+
+🔁 Execution Order
+
+Load agent metadata
+
+Resolve dependency graph
+
+Validate configs
+
+Run planning phase
+
+Aggregate plans
+
+Run generation phase
+
+Write files
+
+🧯 Error Handling
+
+Agents must:
+
+fail fast on invalid config
+
+emit actionable error messages
+
+never silently ignore failures
+
+🧬 Versioning & Compatibility
+
+Agents are versioned independently
+
+Core engine must support multiple agent versions
+
+Deprecated agents MUST emit warnings
+
+🚫 What Agents Must NOT Do
+
+Agents must NOT:
+
+mutate global state
+
+write files directly
+
+assume execution order beyond dependencies
+
+depend on undeclared agents
+
+read environment variables directly
+
+🧪 Optional Extensions (Future)
+
+Planned but not required in v1:
+
+Agent lifecycle hooks
+
+Remote agents
+
+Agent capability negotiation
+
+Parallel execution hints
+
+🧠 Why This Spec Exists
+
+This contract exists to ensure:
+
+composability without chaos
+
+innovation without breakage
+
+power without fragility
+
+Agents are independent, but the system is coherent.
+
+🔒 Status
+
+Status: Draft → Stable (v1 target)
+
+All core agents MUST conform before v1 release.(({}))
