@@ -1,112 +1,59 @@
-Welcome to the Config Generator project wiki!
+# 🚀 Config Generator
 
-This wiki is the single source of truth for everything related to the project—from vision and roadmap to architecture, agents, and contribution guidelines. Whether you’re here to build, extend, or just understand how things work under the hood, you’re in the right place.
+Welcome to the **Config Generator** wiki.
 
-Our goal is simple but ambitious:
-build the most powerful, extensible, and future-proof configuration & boilerplate generation system that exists.
+This wiki documents the vision, architecture, agents, and development process behind a next-generation configuration & boilerplate generation system.
 
-🧠 What Is Config Generator?
+If you’re here to **build**, **extend**, or **challenge assumptions**, you’re in the right place.
 
-Config Generator is a modular, agent-driven system that automatically generates:
+---
 
-Project boilerplates
+## 🧠 What This Project Is
 
-Environment-specific configurations
+Config Generator is an **agent-driven system** that generates:
 
-Tooling setup (CI/CD, linting, testing, infra, etc.)
+- Project boilerplates
+- Environment-specific configs
+- CI/CD pipelines
+- Infra, tooling, and best-practice defaults
 
-Opinionated best-practice defaults without locking you in
+All without locking you into a single stack or workflow.
 
-It’s designed to scale from:
+---
 
-solo devs → startups → large teams
+## 🤖 Agent-First Architecture
 
-frontend → backend → infra → platform engineering
+Everything is built around **independent, composable agents**:
 
-And yes—future sub-agents are first-class citizens, not afterthoughts.
+- Frontend
+- Backend
+- Docker
+- CI/CD
+- Cloud / Infra
+- Security
+- Observability
+- …and future agents we haven’t named yet
 
-🧩 Core Principles
+Agents evolve independently and cooperate through a shared config contract.
 
-Composable by default – everything is opt-in and override-friendly
+---
 
-Agent-driven – each domain owns its logic (frontend, backend, infra, etc.)
-
-Framework-agnostic – no hard coupling to a single stack
-
-Production-ready – outputs should be deployable, not demo-ware
-
-Future-proof – designed to absorb new tools, platforms, and patterns
-
-🤖 Agent Architecture (High Level)
-
-Config Generator is built around specialized sub-agents, including but not limited to:
-
-Frontend Agent (React, Vue, Svelte, etc.)
-
-Backend Agent (Node, Go, Python, Java, etc.)
-
-Docker Agent
-
-CI/CD Agent (GitHub Actions, GitLab CI, etc.)
-
-Cloud / Infra Agent (AWS, GCP, Azure, Terraform)
-
-Security & Compliance Agent
-
-Testing & QA Agent
-
-Observability Agent
-
-Monorepo / Repo Strategy Agent
-
-Each agent:
-
-Owns its own defaults
-
-Declares inputs & outputs
-
-Can evolve independently
-
-🗺️ Wiki Roadmap
-
-Use the wiki to track:
-
-📌 Current development status
-
-🛠️ Active and planned agents
-
-🧪 Experimental features
-
-🧭 Long-term vision
-
-📖 Deep technical documentation
-
-Suggested pages:
-
-Vision & Goals
-
-System Architecture
-
-Agent Specification
-
-Config Schema
-
-Boilerplate Templates
-
-CLI / API Design
-
-Contribution Guide
-
-RFCs & Proposals
-
-🤝 Contributing
+## 🤝 Contributing
 
 This project welcomes contributors who:
 
-think in systems
+- think in systems  
+- care deeply about developer experience  
+- like building things nobody else has built properly yet  
 
-care about developer experience
+👉 Start here: **[Contribution Guide](Contribution-Guide)**
 
-like building things nobody else has built properly yet
+---
 
-Check the Contribution Guide to get started.
+## 🧭 Where to Go Next
+
+- Read the **[Vision & Philosophy](Vision-and-Philosophy)**
+- Explore the **[Agent Architecture](Agent-Based-Architecture)**
+- Check the **[Roadmap](Roadmap)**
+
+Let’s build something dangerous 🔥
